@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilgisayar Arıza Takip Sistemi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Bilgisayar Arıza Takip Sistemi</h1>
+        <p>Bilgi İşlem ve Teknik Destek Yönetimi</p>
+    </header>
+
+    <main class="container">
+
+        <div class="statistics">
+            <div class="stat">
+                Toplam Arıza
+                <h2 id="total">0</h2>
+            </div>
+            <div class="stat">
+                Bekleyen
+                <h2 id="pending">0</h2>
+            </div>
+            <div class="stat">
+                Çözülen
+                <h2 id="resolved">0</h2>
+            </div>
+        </div>
+
+        <section>
+            <h2>Yeni Arıza Kaydı</h2>
+
+            <form id="faultForm">
+                <label>Bilgisayar Adı</label>
+                <input id="computer" placeholder="Örn: PC-001" required>
+
+                <label>Arıza Türü</label>
+                <select id="category">
+                    <option>Donanım</option>
+                    <option>Yazılım</option>
+                    <option>Ağ Bağlantısı</option>
+                    <option>Diğer</option>
+                </select>
+
+                <label>Arıza Açıklaması</label>
+                <textarea id="description" placeholder="Arızayı açıklayınız..." required></textarea>
+
+                <button type="submit">+ Arıza Kaydı Ekle</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Arıza Kayıtları</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bilgisayar</th>
+                            <th>Arıza Türü</th>
+                            <th>Açıklama</th>
+                            <th>Tarih</th>
+                            <th>Durum</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody id="faultList"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Geliştirici: Batuhan Kurtulmuş | 2026
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
